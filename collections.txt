@@ -1,0 +1,434 @@
+Project Root Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\vite.config.ts
+
+File Contents
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tsconfigPaths from "vite-tsconfig-paths"
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(),tsconfigPaths()],
+})
+
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\App.tsx
+
+File Contents
+
+function App() {
+
+  return (
+    <>
+
+    </>
+  )
+}
+
+export default App
+
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\main.tsx
+
+File Contents
+import { StrictMode } from 'react'
+import { Provider } from "@/components/ui/provider"
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Provider>
+      <App />
+    </Provider>
+  </StrictMode>,
+)
+
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\App.tsx
+
+File Contents
+
+function App() {
+
+  return (
+    <>
+
+    </>
+  )
+}
+
+export default App
+
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\main.tsx
+
+File Contents
+import { StrictMode } from 'react'
+import { Provider } from "@/components/ui/provider"
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Provider>
+      <App />
+    </Provider>
+  </StrictMode>,
+)
+
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\components\app\HomePage.tsx
+
+File Contents
+"use client";
+
+import { 
+  Box, 
+  Container, 
+  Heading, 
+  VStack, 
+  HStack,
+  Text,
+  Center
+} from "@chakra-ui/react";
+import { LayoutGrid, Settings as SettingsIcon } from "lucide-react";
+import type { ViewState } from "../../App";
+
+interface HomePageProps {
+  onNavigate: (view: ViewState) => void;
+}
+
+export default function HomePage({ onNavigate }: HomePageProps) {
+  return (
+    <Box minH="100vh" bg="bg" color="fg" display="flex" flexDirection="column">
+      <Box 
+        as="header" 
+        borderBottomWidth="1px" 
+        borderColor="border"
+        pt="calc(2.5rem + env(safe-area-inset-top))" // Changed from py={10} (2.5rem)
+        pb={10}
+        px={4} 
+        bg="bg.subtle"
+      >
+        <Container maxW="4xl">
+          <Heading size="3xl" letterSpacing="tight" textAlign="center">
+            Notebook
+          </Heading>
+        </Container>
+      </Box>
+
+      <Center flex="1" px={6}>
+        <Container maxW="md">
+          <VStack gap={5} align="stretch" width="full">
+            <OptionCard 
+              title="Gallery" 
+              description="View your saved notes and books" 
+              icon={<LayoutGrid size={20} />} 
+              onClick={() => onNavigate('GALLERY')}
+            />
+            <OptionCard 
+              title="Settings" 
+              description="Manage your account and preferences" 
+              icon={<SettingsIcon size={20} />} 
+              // UPDATED: Navigate to SETTINGS
+              onClick={() => onNavigate('SETTINGS')}
+            />
+          </VStack>
+        </Container>
+      </Center>
+    </Box>
+  );
+}
+
+interface OptionCardProps {
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  onClick?: () => void;
+}
+
+const OptionCard = ({ title, description, icon, onClick }: OptionCardProps) => {
+  return (
+    <Box
+      as="button"
+      onClick={onClick}
+      width="full"
+      p={6}
+      bg="bg.panel"
+      borderRadius="2xl"
+      borderWidth="1px"
+      borderColor="border"
+      textAlign="left"
+      transition="all 0.2s"
+      _active={{ transform: "scale(0.98)" }}
+      _hover={{ borderColor: "blue.500", bg: "bg.muted" }}
+    >
+      <VStack align="start" gap={3}>
+        <HStack gap={4}>
+          <Center 
+            color="blue.400" 
+            p={2.5} 
+            bg="blue.950" 
+            borderRadius="lg"
+          >
+            {icon}
+          </Center>
+          <Text fontWeight="bold" fontSize="xl">
+            {title}
+          </Text>
+        </HStack>
+        <Text fontSize="md" color="fg.muted" pl={1}>
+          {description}
+        </Text>
+      </VStack>
+    </Box>
+  );
+};
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\components\ui\color-mode.tsx
+
+File Contents
+"use client"
+
+import type { IconButtonProps, SpanProps } from "@chakra-ui/react"
+import { ClientOnly, IconButton, Skeleton, Span } from "@chakra-ui/react"
+import { ThemeProvider, useTheme } from "next-themes"
+import type { ThemeProviderProps } from "next-themes"
+import * as React from "react"
+import { LuMoon, LuSun } from "react-icons/lu"
+
+export interface ColorModeProviderProps extends ThemeProviderProps {}
+
+export function ColorModeProvider(props: ColorModeProviderProps) {
+  return (
+    <ThemeProvider attribute="class" disableTransitionOnChange {...props} />
+  )
+}
+
+export type ColorMode = "light" | "dark"
+
+export interface UseColorModeReturn {
+  colorMode: ColorMode
+  setColorMode: (colorMode: ColorMode) => void
+  toggleColorMode: () => void
+}
+
+export function useColorMode(): UseColorModeReturn {
+  const { resolvedTheme, setTheme, forcedTheme } = useTheme()
+  const colorMode = forcedTheme || resolvedTheme
+  const toggleColorMode = () => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark")
+  }
+  return {
+    colorMode: colorMode as ColorMode,
+    setColorMode: setTheme,
+    toggleColorMode,
+  }
+}
+
+export function useColorModeValue<T>(light: T, dark: T) {
+  const { colorMode } = useColorMode()
+  return colorMode === "dark" ? dark : light
+}
+
+export function ColorModeIcon() {
+  const { colorMode } = useColorMode()
+  return colorMode === "dark" ? <LuMoon /> : <LuSun />
+}
+
+interface ColorModeButtonProps extends Omit<IconButtonProps, "aria-label"> {}
+
+export const ColorModeButton = React.forwardRef<
+  HTMLButtonElement,
+  ColorModeButtonProps
+>(function ColorModeButton(props, ref) {
+  const { toggleColorMode } = useColorMode()
+  return (
+    <ClientOnly fallback={<Skeleton boxSize="9" />}>
+      <IconButton
+        onClick={toggleColorMode}
+        variant="ghost"
+        aria-label="Toggle color mode"
+        size="sm"
+        ref={ref}
+        {...props}
+        css={{
+          _icon: {
+            width: "5",
+            height: "5",
+          },
+        }}
+      >
+        <ColorModeIcon />
+      </IconButton>
+    </ClientOnly>
+  )
+})
+
+export const LightMode = React.forwardRef<HTMLSpanElement, SpanProps>(
+  function LightMode(props, ref) {
+    return (
+      <Span
+        color="fg"
+        display="contents"
+        className="chakra-theme light"
+        colorPalette="gray"
+        colorScheme="light"
+        ref={ref}
+        {...props}
+      />
+    )
+  },
+)
+
+export const DarkMode = React.forwardRef<HTMLSpanElement, SpanProps>(
+  function DarkMode(props, ref) {
+    return (
+      <Span
+        color="fg"
+        display="contents"
+        className="chakra-theme dark"
+        colorPalette="gray"
+        colorScheme="dark"
+        ref={ref}
+        {...props}
+      />
+    )
+  },
+)
+
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\components\ui\provider.tsx
+
+File Contents
+"use client"
+
+import { ChakraProvider, defaultSystem } from "@chakra-ui/react"
+import {
+  ColorModeProvider,
+  type ColorModeProviderProps,
+} from "./color-mode"
+
+export function Provider(props: ColorModeProviderProps) {
+  return (
+    <ChakraProvider value={defaultSystem}>
+      <ColorModeProvider {...props} />
+    </ChakraProvider>
+  )
+}
+
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\components\ui\toaster.tsx
+
+File Contents
+"use client"
+
+import {
+  Toaster as ChakraToaster,
+  Portal,
+  Spinner,
+  Stack,
+  Toast,
+  createToaster,
+} from "@chakra-ui/react"
+
+export const toaster = createToaster({
+  placement: "bottom-end",
+  pauseOnPageIdle: true,
+})
+
+export const Toaster = () => {
+  return (
+    <Portal>
+      <ChakraToaster toaster={toaster} insetInline={{ mdDown: "4" }}>
+        {(toast) => (
+          <Toast.Root width={{ md: "sm" }}>
+            {toast.type === "loading" ? (
+              <Spinner size="sm" color="blue.solid" />
+            ) : (
+              <Toast.Indicator />
+            )}
+            <Stack gap="1" flex="1" maxWidth="100%">
+              {toast.title && <Toast.Title>{toast.title}</Toast.Title>}
+              {toast.description && (
+                <Toast.Description>{toast.description}</Toast.Description>
+              )}
+            </Stack>
+            {toast.action && (
+              <Toast.ActionTrigger>{toast.action.label}</Toast.ActionTrigger>
+            )}
+            {toast.closable && <Toast.CloseTrigger />}
+          </Toast.Root>
+        )}
+      </ChakraToaster>
+    </Portal>
+  )
+}
+
+
+File Path
+C:\Users\Vedant\MySpace\JSON Visualizer\jsonvisualizer\src\components\ui\tooltip.tsx
+
+File Contents
+import { Tooltip as ChakraTooltip, Portal } from "@chakra-ui/react"
+import * as React from "react"
+
+export interface TooltipProps extends ChakraTooltip.RootProps {
+  showArrow?: boolean
+  portalled?: boolean
+  portalRef?: React.RefObject<HTMLElement | null>
+  content: React.ReactNode
+  contentProps?: ChakraTooltip.ContentProps
+  disabled?: boolean
+}
+
+export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
+  function Tooltip(props, ref) {
+    const {
+      showArrow,
+      children,
+      disabled,
+      portalled = true,
+      content,
+      contentProps,
+      portalRef,
+      ...rest
+    } = props
+
+    if (disabled) return children
+
+    return (
+      <ChakraTooltip.Root {...rest}>
+        <ChakraTooltip.Trigger asChild>{children}</ChakraTooltip.Trigger>
+        <Portal disabled={!portalled} container={portalRef}>
+          <ChakraTooltip.Positioner>
+            <ChakraTooltip.Content ref={ref} {...contentProps}>
+              {showArrow && (
+                <ChakraTooltip.Arrow>
+                  <ChakraTooltip.ArrowTip />
+                </ChakraTooltip.Arrow>
+              )}
+              {content}
+            </ChakraTooltip.Content>
+          </ChakraTooltip.Positioner>
+        </Portal>
+      </ChakraTooltip.Root>
+    )
+  },
+)
+
+
